@@ -54,7 +54,7 @@ const images = Array.isArray(artwork.data.artImage)
         )}
       </h1>
       
-      <div class="flex flex-wrap gap-4 text-sm text-gray-600 md:text-base dark:text-gray-400">
+      <div class="flex flex-col gap-1 text-sm text-gray-600 md:text-base dark:text-gray-400">
         <span>Year: {artwork.data.year}</span>
         {artwork.data.medium && <span>Medium: {artwork.data.medium}</span>}
         {artwork.data.dimensions && <span>Dimensions: {artwork.data.dimensions}</span>}
