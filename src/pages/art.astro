@@ -14,12 +14,16 @@ const art = await getCollection('art');
           {art.data.artImage && (
             <img src={art.data.artImage} alt={art.data.artTitle} class="w-full max-w-lg mt-2 rounded" />
           )}
-          <h1 class="text-2xl font-bold sm:text-3xl md:text-4xl lg:text-5xl">
+          <h1 class="text-2xl font-bold sm:text-3xl md:text-3xl lg:text-5xl">
             {art.data.artTitle}
           </h1>
-          <span class="block text-xs text-gray-500 md:text-sm">
+          <h1 class="block text-xs md:text-sm">
             {art.data.year}
-          </span>
+          </h1>
+          <h1 class="block text-xs md:text-sm">
+            {art.data.dimensions}
+          </h1>
+          
 
         </section>
       ))}
