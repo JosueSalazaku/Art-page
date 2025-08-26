@@ -1,8 +1,17 @@
 ---
 import Layout from "../Layouts/BaseLayout.astro";
+import { getEntry } from 'astro:content';
+
+const entry = await getEntry('bio', 'bio');
+const artTitle = entry?.data.artTitle ?? "";
+const artText = entry?.data.artText ?? "";
 ---
 
-
-	<Layout class="px-5">
-		<h1 class="text-3xl font-bold">Art page</h1>
-	</Layout>
+<Layout class="py-5">
+  <article class="space-y-12 py-11">
+    <section>
+      <h1 class="text-2xl font-bold sm:text-3xl md:text-4xl lg:text-5xl">{}</h1>
+      <p class="text-sm whitespace-pre-line sm:text-base md:text-lg lg:text-xl">{}</p>
+    </section>
+  </article>
+</Layout>
