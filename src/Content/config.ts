@@ -17,6 +17,7 @@ const artCollection = defineCollection({
     year: z.number(),
     medium: z.string().optional(),
     dimensions: z.string().optional(),
+    series: z.boolean().optional(),
   }),
 });
 
