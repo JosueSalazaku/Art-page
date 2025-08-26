@@ -9,22 +9,20 @@ const art = await getCollection('art');
   <article class="space-y-12 py-11">
     {art
       .sort((a, b) => b.data.year - a.data.year)
-      .map((art) => (
+      .map((artwork) => (
         <section class="space-y-4">
-          {art.data.artImage && (
-            <img src={art.data.artImage} alt={art.data.artTitle} class="w-full max-w-lg mt-2 rounded" />
-          )}
-          <h1 class="text-2xl font-bold sm:text-3xl md:text-3xl lg:text-5xl">
-            {art.data.artTitle}
-          </h1>
-          <h1 class="block text-xs md:text-sm">
-            {art.data.year}
-          </h1>
-          <h1 class="block text-xs md:text-sm">
-            {art.data.dimensions}
-          </h1>
-          
-
+          <a href={`/art/${artwork.slug}`} class="block transition-opacity hover:opacity-80">
+            {artwork.data.artImage && (
+              <img src={artwork.data.artImage} alt={artwork.data.artTitle} class="w-full max-w-lg mt-2 rounded" />
+            )}
+            <h1 class="text-2xl font-bold sm:text-3xl md:text-3xl lg:text-5xl">
+              {artwork.data.artTitle}
+            </h1>
+          </a>
+          <div class="text-xs text-gray-600 md:text-sm dark:text-gray-400">
+            <p>{artwork.data.year}</p>
+            {artwork.data.dimensions && <p>{artwork.data.dimensions}</p>}
+          </div>
         </section>
       ))}
   </article>
