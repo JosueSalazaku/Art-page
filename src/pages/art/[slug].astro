@@ -26,21 +26,32 @@ interface Artwork {
 }
 
 const { artwork } = Astro.props as { artwork: Artwork };
+
+// Convert to array for consistent handling
+const images = Array.isArray(artwork.data.artImage) 
+  ? artwork.data.artImage 
+  : artwork.data.artImage ? [artwork.data.artImage] : [];
 ---
 
 <Layout>
   <article class="max-w-4xl py-8 mx-auto">
-    {artwork.data.artImage && (
-      <img 
-        src={Array.isArray(artwork.data.artImage) ? artwork.data.artImage[0] : artwork.data.artImage} 
-        alt={artwork.data.artTitle} 
-        class="w-full max-w-2xl mx-auto mb-8 rounded-lg shadow-lg"
-      />
-    )}
+    {/* Display all images */}
+    <div class="mb-8 space-y-6">
+      {images.map((image, index) => (
+        <img 
+          src={image} 
+          alt={`${artwork.data.artTitle}${images.length > 1 ? ` - Image ${index + 1}` : ''}`}
+          class="w-full max-w-2xl mx-auto rounded-lg shadow-lg"
+        />
+      ))}
+    </div>
     
     <div class="space-y-6">
       <h1 class="text-3xl font-bold sm:text-4xl md:text-5xl">
         {artwork.data.artTitle}
+        {images.length > 1 && (
+          <span class="ml-2 text-lg text-gray-500">({images.length} images)</span>
+        )}
       </h1>
       
       <div class="flex flex-wrap gap-4 text-sm text-gray-600 md:text-base dark:text-gray-400">
