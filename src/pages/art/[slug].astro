@@ -12,7 +12,7 @@ export const getStaticPaths: GetStaticPaths = async () => {
 };
 
 interface ArtworkData {
-  artImage?: string;
+  artImage?: string | string[];
   artTitle: string;
   year?: string | number;
   medium?: string;
@@ -32,7 +32,7 @@ const { artwork } = Astro.props as { artwork: Artwork };
   <article class="max-w-4xl py-8 mx-auto">
     {artwork.data.artImage && (
       <img 
-        src={artwork.data.artImage} 
+        src={Array.isArray(artwork.data.artImage) ? artwork.data.artImage[0] : artwork.data.artImage} 
         alt={artwork.data.artTitle} 
         class="w-full max-w-2xl mx-auto mb-8 rounded-lg shadow-lg"
       />
