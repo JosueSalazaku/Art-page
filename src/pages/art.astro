@@ -11,14 +11,16 @@ const art = await getCollection('art');
       .sort((a, b) => b.data.year - a.data.year)
       .map((artwork) => (
         <section class="space-y-4">
-          <a href={`/art/${artwork.slug}`} class="block transition-opacity hover:opacity-80">
             {artwork.data.artImage && (
+              <a href={`/art/${artwork.slug}`} class="inline-block">
               <img src={artwork.data.artImage} alt={artwork.data.artTitle} class="w-full max-w-lg mt-2 rounded" />
+              </a>
             )}
             <h1 class="text-2xl font-bold sm:text-3xl md:text-3xl lg:text-5xl">
+              <a href={`/art/${artwork.slug}`} class="inline-block">
               {artwork.data.artTitle}
+              </a>
             </h1>
-          </a>
           <div class="text-xs text-gray-600 md:text-sm dark:text-gray-400">
             <p>{artwork.data.year}</p>
             {artwork.data.dimensions && <p>{artwork.data.dimensions}</p>}
