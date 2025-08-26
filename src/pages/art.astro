@@ -9,19 +9,26 @@ const art = await getCollection('art');
   <article class="space-y-12 py-11">
     {art
       .sort((a, b) => b.data.year - a.data.year)
-      .map((artwork) => (
-        <section class="space-y-4">
-            {artwork.data.artImage && (
-              <a href={`/art/${artwork.slug}`} class="inline-block">
-              <img src={artwork.data.artImage} alt={artwork.data.artTitle} class="w-full max-w-lg mt-2 rounded" />
+      .map((artwork) => {
+        // Get the first image if it's an array, or use the single image
+        const displayImage = Array.isArray(artwork.data.artImage) 
+          ? artwork.data.artImage[0] 
+          : artwork.data.artImage;
+        
+        return (
+          <section class="space-y-4">
+            {displayImage && (
+              <a href={`/art/${artwork.slug}`} class="relative inline-block">
+                <img src={displayImage} alt={artwork.data.artTitle} class="w-full max-w-lg mt-2 rounded" />
               </a>
             )}
             <h1 class="text-2xl font-bold sm:text-3xl md:text-3xl lg:text-5xl">
               <a href={`/art/${artwork.slug}`} class="inline-block">
-              {artwork.data.artTitle}
+                {artwork.data.artTitle}
               </a>
             </h1>
-        </section>
-      ))}
+          </section>
+        );
+      })}
   </article>
 </Layout>

@@ -11,7 +11,7 @@ const bioCollection = defineCollection({
 const artCollection = defineCollection({
   type: "content",
   schema: z.object({
-    artImage: z.string(),
+    artImage: z.union([z.string(), z.array(z.string())]),
     artTitle: z.string(),
     artText: z.string(),
     year: z.number(),
