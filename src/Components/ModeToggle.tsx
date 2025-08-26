@@ -1,13 +1,7 @@
 import * as React from "react";
 import { Moon, Sun } from "lucide-react";
-
 import { Button } from "@/Components/ui/button";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/Components/ui/dropdown-menu";
+
 
 export function ModeToggle() {
   const [theme, setThemeState] = React.useState<
@@ -33,7 +27,6 @@ export function ModeToggle() {
       size="icon"
       onClick={() => setThemeState(theme === "dark" ? "theme-light" : "dark")}
       aria-label="Toggle theme"
-      className="w-12 h-12"
     >
       {theme === "dark" ? (
         <Sun size={45} fill="currentColor" />

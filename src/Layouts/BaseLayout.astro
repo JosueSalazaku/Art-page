@@ -1,7 +1,5 @@
 ---
 import Navigation from "@/Components/Navigation";
-import Navigation2 from "@/Components/Navigation";
-
 import "../styles/global.css";
 import { ModeToggle } from "@/Components/ModeToggle";
 ---
@@ -12,13 +10,13 @@ import { ModeToggle } from "@/Components/ModeToggle";
     <title>Josue Art Portfolio</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   </head>
-  <body class="px-5 text-black transition-colors bg-white duration-400 dark:bg-black dark:text-white">
-    <Navigation />
-    <slot />
-    <div style="position: fixed; bottom: 1.5rem; right: 1.5rem; z-index: 50;">
-      <ModeToggle client:load />
-    </div>
-  </body>
+<body class="px-2 text-black transition-colors bg-white sm:px-5 md:px-8 lg:px-12 duration-400 dark:bg-black dark:text-white">
+  <Navigation />
+  <slot />
+  <div class="w-8 h-8" style="position:fixed; bottom: 1.5rem; right: 1.5rem; z-index: 50;">
+    <ModeToggle client:load />
+  </div>
+</body>
 
   <script is:inline>
     (() => {

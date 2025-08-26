@@ -8,9 +8,10 @@ export default {
         light: "#ffffff",
         dark: "#000000",
       },
+      fontFamily: {
+        nimbus: ["Nimbus Sans L", "sans-serif"],
+      },
     },
   },
-  plugins: [
-    require("@tailwindcss/typography"),
-  ],
+  plugins: [require("@tailwindcss/typography")],
 };
