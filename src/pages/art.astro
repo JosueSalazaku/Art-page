@@ -1,17 +1,29 @@
 ---
 import Layout from "../Layouts/BaseLayout.astro";
-import { getEntry } from 'astro:content';
+import { getCollection } from 'astro:content';
 
-const entry = await getEntry('bio', 'bio');
-const artTitle = entry?.data.artTitle ?? "";
-const artText = entry?.data.artText ?? "";
+const art = await getCollection('art');
 ---
 
 <Layout class="py-5">
   <article class="space-y-12 py-11">
-    <section>
-      <h1 class="text-2xl font-bold sm:text-3xl md:text-4xl lg:text-5xl">{}</h1>
-      <p class="text-sm whitespace-pre-line sm:text-base md:text-lg lg:text-xl">{}</p>
-    </section>
+    {art
+      .sort((a, b) => b.data.year - a.data.year)
+      .map((art) => (
+        <section class="space-y-4">
+          <h1 class="text-2xl font-bold sm:text-3xl md:text-4xl lg:text-5xl">
+            {art.data.artTitle}
+          </h1>
+          <p class="text-sm whitespace-pre-line sm:text-base md:text-lg lg:text-xl">
+            {art.data.artText}
+          </p>
+          <span class="block text-xs text-gray-500 md:text-sm">
+            {art.data.year}
+          </span>
+          {art.data.artImage && (
+            <img src={art.data.artImage} alt={art.data.artTitle} class="w-full max-w-lg mt-2 rounded" />
+          )}
+        </section>
+      ))}
   </article>
 </Layout>

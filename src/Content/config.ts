@@ -10,8 +10,19 @@ const bioCollection = defineCollection({
   }),
 });
 
-
+const artCollection = defineCollection({
+  type: "content",
+  schema: z.object({
+    artTitle: z.string(),
+    artText: z.string(),
+    year: z.number(),
+    artImage: z.string().optional(), 
+    medium: z.string().optional(), 
+    dimensions: z.string().optional(), 
+  }),
+});
 
 export const collections = {
   bio: bioCollection,
+  art: artCollection,
 };
