@@ -1,34 +1,37 @@
 ---
 import Layout from "../Layouts/BaseLayout.astro";
-import { getCollection } from 'astro:content';
+import ArtworkCard from "@/Components/ArtworkCard.astro";
+import { getCollection } from "astro:content";
 
-const art = await getCollection('art');
+const art = await getCollection("art");
+const sorted = [...art].sort((a, b) => b.data.year - a.data.year);
 ---
 
-<Layout class="py-5">
-  <article class="space-y-12 py-11">
-    {art
-      .sort((a, b) => b.data.year - a.data.year)
-      .map((artwork) => {
-        // Get the first image if it's an array, or use the single image
-        const displayImage = Array.isArray(artwork.data.artImage) 
-          ? artwork.data.artImage[0] 
-          : artwork.data.artImage;
-        
-        return (
-          <section class="space-y-4">
-            {displayImage && (
-              <a href={`/art/${artwork.slug}`} class="relative inline-block">
-                <img src={displayImage} alt={artwork.data.artTitle} class="w-full max-w-lg mt-2 rounded" />
-              </a>
-            )}
-            <h1 class="text-2xl font-bold sm:text-3xl md:text-3xl lg:text-5xl">
-              <a href={`/art/${artwork.slug}`} class="inline-block">
-                {artwork.data.artTitle}
-              </a>
-            </h1>
-          </section>
-        );
-      })}
-  </article>
+<Layout title="Work — Josué Salazaku" class="py-10">
+  <header class="max-w-2xl py-6 sm:py-10">
+    <p class="text-xs tracking-widest2 uppercase text-muted-foreground">Portfolio</p>
+    <h1 class="mt-3 text-3xl font-medium sm:text-4xl md:text-5xl">The Work</h1>
+    <p class="mt-5 text-sm leading-relaxed sm:text-base text-muted-foreground">
+      A collection of paintings on family, memory and identity — in chronological order, newest first.
+    </p>
+  </header>
+
+  <section class="grid grid-cols-1 gap-10 pb-24 sm:grid-cols-2 sm:gap-8 lg:grid-cols-3">
+    {sorted.map((artwork, i) => {
+      const image = Array.isArray(artwork.data.artImage)
+        ? artwork.data.artImage[0]
+        : artwork.data.artImage;
+      return (
+        <ArtworkCard
+          slug={artwork.slug}
+          image={image}
+          title={artwork.data.artTitle}
+          year={artwork.data.year}
+          medium={artwork.data.medium}
+          series={artwork.data.series}
+          eager={i < 3}
+        />
+      );
+    })}
+  </section>
 </Layout>

@@ -1,77 +1,64 @@
 ---
 import Layout from "../Layouts/BaseLayout.astro";
-import { Image } from "astro:assets";
+import { getCollection } from "astro:content";
+
+const art = await getCollection("art");
+const sorted = [...art].sort((a, b) => b.data.year - a.data.year);
+
+// one representative image per artwork, alternated on the homepage
+const images = sorted.map((a) =>
+  Array.isArray(a.data.artImage) ? a.data.artImage[0] : a.data.artImage
+);
 ---
 
-<script is:inline>
-	const getThemePreference = () => {
-		if (typeof localStorage !== 'undefined' && localStorage.getItem('theme')) {
-			return localStorage.getItem('theme');
-		}
-		return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-	};
-	const isDark = getThemePreference() === 'dark';
-	document.documentElement.classList[isDark ? 'add' : 'remove']('dark');
- 
-	if (typeof localStorage !== 'undefined') {
-		const observer = new MutationObserver(() => {
-			const isDark = document.documentElement.classList.contains('dark');
-			localStorage.setItem('theme', isDark ? 'dark' : 'light');
-		});
-		observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
-	}
-</script>
-
 <Layout>
-  <main class="flex flex-col items-center justify-center min-h-screen gap-4">
-    <Image 
-      id="artwork-img" 
-      class="h-auto shadow w-96" 
-      src="/artworks/placeholder.jpg" 
-      alt="Artwork"
-      width={384}
-      height={384}
-      format="webp"
-	  loading="eager"
+  <section class="flex flex-col items-center justify-center min-h-[72vh] gap-10 py-10 text-center sm:min-h-[75vh]">
+    <div
+      id="hero-stage"
+      class="relative w-full max-w-lg overflow-hidden bg-secondary/60 aspect-[3/4] sm:max-w-xl"
+    >
+      {images.map((src, i) => (
+        <img
+          src={src}
+          alt=""
+          loading={i === 0 ? "eager" : "lazy"}
+          class="hero-slide absolute inset-0 object-cover w-full h-full"
+          style={`opacity:${i === 0 ? 1 : 0}`}
+        />
+      ))}
+    </div>
+  </section>
 
-    />
-	<script is:inline>
-const artworks = [
-        "untitled.png",
-        "brick1.jpg",
-        "brick4.png",
-        "brick7.png",
-        "brick12.png",
-        "eveningmemories1.JPG",
-        "eveningmemories2.JPG",
-        "findingpeace.PNG",
-        "id.jpg",
-        "IMG_0147 2.PNG",
-        "IMG_0958.jpg",
-        "IMG_8830.jpg",
-        "noneedforabarber.JPG",
-];
+  <script define:vars={{ count: images.length }} is:inline>
+    const stage = document.getElementById("hero-stage");
+    const slides = Array.from(stage.querySelectorAll(".hero-slide"));
+    const orientation = new Array(slides.length).fill(null);
+    let current = 0;
 
-	  function getRandomIndex(exclude) {
-		let idx;
-		do {
-		  idx = Math.floor(Math.random() * artworks.length);
-		} while (idx === exclude && artworks.length > 1);
-		return idx;
-	  }
+    // Horizontal photos all share one box, vertical photos share another —
+    // object-cover fills it completely so there are never letterbox bars.
+    function setBoxFor(idx) {
+      stage.style.aspectRatio = orientation[idx] === "landscape" ? "3 / 2" : "3 / 4";
+    }
 
-	  let currentIndex = 0;
-	  const imgEl = document.getElementById('artwork-img');
-	  function showRandomArtwork() {
-		currentIndex = getRandomIndex(currentIndex);
-		imgEl.src = `/artworks/${artworks[currentIndex]}`;
-	  }
+    slides.forEach((img, i) => {
+      img.style.transition = "opacity 1.4s ease";
+      const detect = () => {
+        orientation[i] = img.naturalWidth >= img.naturalHeight ? "landscape" : "portrait";
+        if (i === current) setBoxFor(i);
+      };
+      if (img.complete && img.naturalWidth) detect();
+      else img.addEventListener("load", detect, { once: true });
+    });
 
-	  imgEl.src = `/artworks/${artworks[0]}`;
-	  currentIndex = 0;
-
-	  setInterval(showRandomArtwork, 4000);
-	</script>
-  </main>
+    if (count > 1) {
+      setInterval(() => {
+        const next = (current + 1) % count;
+        slides[current].style.opacity = "0";
+        slides[next].style.opacity = "1";
+        current = next;
+        setBoxFor(next);
+      }, 4000);
+    }
+  </script>
 </Layout>
- con

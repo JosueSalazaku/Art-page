@@ -2,33 +2,80 @@
 import Navigation from "@/Components/Navigation";
 import "../styles/global.css";
 import { ModeToggle } from "@/Components/ModeToggle";
+import { cn } from "@/lib/utils";
+import { ClientRouter } from "astro:transitions";
+
+interface Props {
+  class?: string;
+  title?: string;
+  description?: string;
+}
+
+const {
+  class: className,
+  title = "Josué Salazaku — Painter",
+  description = "Schilderijen van Josué Salazaku — intieme interieurs en portretten over familie, identiteit en herinnering.",
+} = Astro.props;
 ---
 
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <title>Josue Art Portfolio</title>
+    <title>{title}</title>
+    <meta name="description" content={description} />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  </head>
-<body class="px-2 text-black transition-colors bg-white sm:px-5 md:px-8 lg:px-12 duration-400 dark:bg-black dark:text-white">
-  <Navigation />
-  <slot />
-  <div class="w-8 h-8" style="position:fixed; bottom: 1.5rem; right: 1.5rem; z-index: 50;">
-    <ModeToggle client:load />
-  </div>
-</body>
+    <meta name="theme-color" content="#0d0d0d" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 
-  <script is:inline>
-    (() => {
-      try {
-        const theme = localStorage.getItem("theme");
-        const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-        if (theme === "dark" || (!theme && prefersDark)) {
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <ClientRouter />
+
+    <script is:inline>
+      (() => {
+        try {
+          const theme = localStorage.getItem("theme");
+          // Dark is the default identity — only an explicit "light" choice
+          // switches to the plain white theme.
+          if (theme !== "light") {
+            document.documentElement.classList.add("dark");
+          }
+        } catch (e) {
           document.documentElement.classList.add("dark");
-        } else {
-          document.documentElement.classList.remove("dark");
         }
-      } catch (e) {}
-    })();
-  </script>
+      })();
+    </script>
+  </head>
+  <body
+    class={cn(
+      "px-4 sm:px-8 md:px-12 lg:px-16 bg-background text-foreground transition-colors duration-500",
+      className
+    )}
+  >
+    <Navigation client:load transition:persist />
+    <main class="pb-28">
+      <slot />
+    </main>
+
+    <footer
+      class="fixed inset-x-0 bottom-0 z-40 px-4 py-4 border-t sm:px-8 md:px-12 lg:px-16 border-border/60 bg-background/95 backdrop-blur-sm"
+      transition:persist
+    >
+      <div class="flex items-center justify-between">
+        <span class="text-xs tracking-widest uppercase text-muted-foreground">
+          &copy; {new Date().getFullYear()} Josué Salazaku
+        </span>
+        <ModeToggle client:load />
+      </div>
+    </footer>
+  </body>
 </html>

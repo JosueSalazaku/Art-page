@@ -4,12 +4,11 @@ export default {
   darkMode: "class",
   theme: {
     extend: {
-      colors: {
-        light: "#ffffff",
-        dark: "#000000",
-      },
       fontFamily: {
-        nimbus: ["Nimbus Sans L", "sans-serif"],
+        sans: ["'Inter'", "ui-sans-serif", "system-ui", "sans-serif"],
+      },
+      letterSpacing: {
+        widest2: "0.2em",
       },
     },
   },

@@ -1,13 +1,18 @@
 ---
 import Layout from "../../Layouts/BaseLayout.astro";
-import { getCollection, getEntry } from 'astro:content';
+import { getCollection } from 'astro:content';
 import type { GetStaticPaths } from 'astro';
 
 export const getStaticPaths: GetStaticPaths = async () => {
   const artworks = await getCollection('art');
-  return artworks.map((artwork) => ({
+  const sorted = [...artworks].sort((a, b) => b.data.year - a.data.year);
+  return sorted.map((artwork, index) => ({
     params: { slug: artwork.slug },
-    props: { artwork },
+    props: {
+      artwork,
+      prev: sorted[index - 1] ?? null,
+      next: sorted[index + 1] ?? null,
+    },
   }));
 };
 
@@ -18,6 +23,7 @@ interface ArtworkData {
   medium?: string;
   dimensions?: string;
   artText?: string;
+  series?: boolean;
 }
 
 interface Artwork {
@@ -25,52 +31,80 @@ interface Artwork {
   slug: string;
 }
 
-const { artwork } = Astro.props as { artwork: Artwork };
+const { artwork, prev, next } = Astro.props as {
+  artwork: Artwork;
+  prev: Artwork | null;
+  next: Artwork | null;
+};
 
-// Convert to array for consistent handling
-const images = Array.isArray(artwork.data.artImage) 
-  ? artwork.data.artImage 
+const images = Array.isArray(artwork.data.artImage)
+  ? artwork.data.artImage
   : artwork.data.artImage ? [artwork.data.artImage] : [];
+
+// a handful of early pieces carry "N.T.Y" (not titled yet) as a placeholder —
+// treat it as "no description" rather than showing the shorthand publicly
+const description = artwork.data.artText?.trim();
+const hasDescription = !!description && description.toUpperCase() !== "N.T.Y";
+
+const meta = [artwork.data.year, artwork.data.medium, artwork.data.dimensions]
+  .filter(Boolean)
+  .join("  ·  ");
 ---
 
-<Layout>
-  <article class="max-w-4xl py-8 mx-auto">
-    {/* Display all images */}
-    <div class="mb-8 space-y-6">
+<Layout title={`${artwork.data.artTitle} — Josué Salazaku`}>
+  <article class="max-w-3xl py-10 mx-auto sm:py-14">
+    <a
+      href="/art"
+      class="link-underline inline-block text-xs tracking-widest uppercase text-muted-foreground hover:text-foreground"
+    >
+      ← All Works
+    </a>
+
+    <div class="mt-8 space-y-6">
       {images.map((image, index) => (
-        <img 
-          src={image} 
-          alt={`${artwork.data.artTitle}${images.length > 1 ? ` - Image ${index + 1}` : ''}`}
-          class="w-full max-w-2xl mx-auto rounded-lg shadow-lg"
-        />
+        <div class="p-2 bg-card sm:p-3">
+          <img
+            src={image}
+            alt={`${artwork.data.artTitle}${images.length > 1 ? ` — plate ${index + 1}` : ''}`}
+            loading={index === 0 ? 'eager' : 'lazy'}
+            class="w-full h-auto"
+          />
+        </div>
       ))}
     </div>
-    
-    <div class="space-y-6">
-      <h1 class="text-3xl font-bold sm:text-4xl md:text-5xl">
+
+    <div class="mt-10 space-y-4">
+      <h1 class="text-2xl font-medium sm:text-3xl md:text-4xl">
         {artwork.data.artTitle}
-        {images.length > 1 && (
-          <span class="ml-2 text-lg text-gray-500">({images.length} images)</span>
+        {artwork.data.series && (
+          <span class="block mt-2 text-sm font-normal text-muted-foreground">Series &middot; {images.length} works</span>
         )}
       </h1>
-      
-      <div class="flex flex-col gap-1 text-sm text-gray-600 md:text-base dark:text-gray-400">
-        <span>Year: {artwork.data.year}</span>
-        {artwork.data.medium && <span>Medium: {artwork.data.medium}</span>}
-        {artwork.data.dimensions && <span>Dimensions: {artwork.data.dimensions}</span>}
-      </div>
-      
-      {artwork.data.artText && (
-        <p class="text-base leading-relaxed whitespace-pre-line md:text-lg">
-          {artwork.data.artText}
+
+      {meta && (
+        <p class="text-xs tracking-widest uppercase text-muted-foreground">{meta}</p>
+      )}
+
+      {hasDescription && (
+        <p class="max-w-2xl text-base leading-relaxed whitespace-pre-line sm:text-lg text-foreground/90">
+          {description}
         </p>
       )}
     </div>
-    
-    <div class="mt-8">
-      <a href="/art" class="text-blue-600 dark:text-blue-400 hover:underline">
-        ← Back to all artworks
-      </a>
-    </div>
+
+    <nav class="flex items-stretch justify-between gap-4 pt-10 mt-16 border-t border-border/60">
+      {prev ? (
+        <a href={`/art/${prev.slug}`} class="flex-1 group">
+          <span class="block text-xs text-muted-foreground">← Previous</span>
+          <span class="block mt-1 truncate group-hover:text-muted-foreground">{prev.data.artTitle}</span>
+        </a>
+      ) : <span />}
+      {next ? (
+        <a href={`/art/${next.slug}`} class="flex-1 text-right group">
+          <span class="block text-xs text-muted-foreground">Next →</span>
+          <span class="block mt-1 truncate group-hover:text-muted-foreground">{next.data.artTitle}</span>
+        </a>
+      ) : <span />}
+    </nav>
   </article>
 </Layout>

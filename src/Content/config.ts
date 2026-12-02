@@ -21,7 +21,19 @@ const artCollection = defineCollection({
   }),
 });
 
+const contactCollection = defineCollection({
+  type: "content",
+  schema: z.object({
+    heading: z.string(),
+    intro: z.string(),
+    email: z.string().optional(),
+    instagram: z.string().optional(),
+    location: z.string().optional(),
+  }),
+});
+
 export const collections = {
   bio: bioCollection,
   art: artCollection,
+  contact: contactCollection,
 };

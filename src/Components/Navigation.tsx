@@ -1,22 +1,44 @@
+import * as React from "react";
 import "../styles/global.css";
 
+const links = [
+  { href: "/art", label: "Work" },
+  { href: "/bio", label: "Bio" },
+  { href: "/contact", label: "Contact" },
+];
+
 export default function Navigation() {
+  const [path, setPath] = React.useState("");
+
+  React.useEffect(() => {
+    const update = () => setPath(window.location.pathname);
+    update();
+    document.addEventListener("astro:page-load", update);
+    return () => document.removeEventListener("astro:page-load", update);
+  }, []);
+
+  const isActive = (href: string) => path === href || path.startsWith(href + "/");
+
   return (
-    <div className="flex items-center justify-between h-16 text-sm sm:text-base md:text-lg lg:text-xl">
-      <h1 className="text-base font-medium sm:text-lg md:text-xl lg:text-2xl">
-        <a href="/">Josué Salazaku</a>
-      </h1>
-      <ul className="flex items-center justify-center space-x-2 sm:space-x-3 md:space-x-4">
-        <li className="font-normal transition-all duration-200 hover:font-bold">
-          <a href="/art">Art</a>
-        </li>
-        <li className="font-normal transition-all duration-200 hover:font-bold">
-          <a href="/bio">Bio</a>
-        </li>
-        <li className="font-normal transition-all duration-200 hover:font-bold">
-          <a href="/contact">Contact</a>
-        </li>
-      </ul>
-    </div>
+    <header className="py-10 sm:py-14">
+      <div className="flex flex-wrap items-center justify-between gap-x-10 gap-y-5">
+        <a href="/" className="text-base font-medium sm:text-lg">
+          Josué Salazaku
+        </a>
+
+        <nav className="flex items-center gap-6 text-sm text-muted-foreground">
+          {links.map((link) => (
+            <a
+              key={link.href}
+              href={link.href}
+              data-active={isActive(link.href)}
+              className="link-underline hover:text-foreground data-[active=true]:text-foreground transition-colors"
+            >
+              {link.label}
+            </a>
+          ))}
+        </nav>
+      </div>
+    </header>
   );
 }
