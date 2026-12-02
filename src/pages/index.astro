@@ -15,14 +15,14 @@ const images = sorted.map((a) =>
   <section class="flex flex-col items-center justify-center min-h-[72vh] gap-10 py-10 text-center sm:min-h-[75vh]">
     <div
       id="hero-stage"
-      class="relative w-full max-w-lg overflow-hidden bg-secondary/60 aspect-[3/4] sm:max-w-xl"
+      class="relative w-full max-w-3xl overflow-hidden bg-secondary/60 aspect-[3/4] max-h-[65vh]"
     >
       {images.map((src, i) => (
         <img
           src={src}
           alt=""
           loading={i === 0 ? "eager" : "lazy"}
-          class="hero-slide absolute inset-0 object-cover w-full h-full"
+          class="hero-slide absolute inset-0 object-contain w-full h-full"
           style={`opacity:${i === 0 ? 1 : 0}`}
         />
       ))}
@@ -32,19 +32,19 @@ const images = sorted.map((a) =>
   <script define:vars={{ count: images.length }} is:inline>
     const stage = document.getElementById("hero-stage");
     const slides = Array.from(stage.querySelectorAll(".hero-slide"));
-    const orientation = new Array(slides.length).fill(null);
+    const ratio = new Array(slides.length).fill(null);
     let current = 0;
 
-    // Horizontal photos all share one box, vertical photos share another —
-    // object-cover fills it completely so there are never letterbox bars.
+    // Size the box to each photo's own true proportions — never crop,
+    // never force it into a shape it doesn't fit.
     function setBoxFor(idx) {
-      stage.style.aspectRatio = orientation[idx] === "landscape" ? "3 / 2" : "3 / 4";
+      if (ratio[idx]) stage.style.aspectRatio = ratio[idx];
     }
 
     slides.forEach((img, i) => {
       img.style.transition = "opacity 1.4s ease";
       const detect = () => {
-        orientation[i] = img.naturalWidth >= img.naturalHeight ? "landscape" : "portrait";
+        ratio[i] = `${img.naturalWidth} / ${img.naturalHeight}`;
         if (i === current) setBoxFor(i);
       };
       if (img.complete && img.naturalWidth) detect();
