@@ -15,14 +15,14 @@ const images = sorted.map((a) =>
   <section class="flex flex-col items-center justify-center min-h-[72vh] gap-10 py-10 text-center sm:min-h-[75vh]">
     <div
       id="hero-stage"
-      class="relative w-full max-w-3xl overflow-hidden bg-secondary/60 aspect-[3/4] max-h-[65vh]"
+      class="relative w-full max-w-4xl h-[50vh] sm:h-[60vh]"
     >
       {images.map((src, i) => (
         <img
           src={src}
           alt=""
           loading={i === 0 ? "eager" : "lazy"}
-          class="hero-slide absolute inset-0 object-contain w-full h-full"
+          class="hero-slide absolute inset-0 object-contain w-auto h-auto max-w-full max-h-full m-auto"
           style={`opacity:${i === 0 ? 1 : 0}`}
         />
       ))}
@@ -30,34 +30,17 @@ const images = sorted.map((a) =>
   </section>
 
   <script define:vars={{ count: images.length }} is:inline>
-    const stage = document.getElementById("hero-stage");
-    const slides = Array.from(stage.querySelectorAll(".hero-slide"));
-    const ratio = new Array(slides.length).fill(null);
-    let current = 0;
-
-    // Size the box to each photo's own true proportions — never crop,
-    // never force it into a shape it doesn't fit.
-    function setBoxFor(idx) {
-      if (ratio[idx]) stage.style.aspectRatio = ratio[idx];
-    }
-
-    slides.forEach((img, i) => {
-      img.style.transition = "opacity 1.4s ease";
-      const detect = () => {
-        ratio[i] = `${img.naturalWidth} / ${img.naturalHeight}`;
-        if (i === current) setBoxFor(i);
-      };
-      if (img.complete && img.naturalWidth) detect();
-      else img.addEventListener("load", detect, { once: true });
-    });
-
     if (count > 1) {
+      let current = 0;
+      const slides = document.querySelectorAll("#hero-stage .hero-slide");
+      slides.forEach((s) => {
+        s.style.transition = "opacity 1.4s ease";
+      });
       setInterval(() => {
         const next = (current + 1) % count;
         slides[current].style.opacity = "0";
         slides[next].style.opacity = "1";
         current = next;
-        setBoxFor(next);
       }, 4000);
     }
   </script>
