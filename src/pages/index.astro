@@ -17,27 +17,39 @@ const images = sorted.map((a) =>
       id="hero-stage"
       class="relative w-full max-w-4xl h-[50vh] sm:h-[60vh]"
     >
-      {images.map((src, i) => (
+      {images.map((src) => (
         <img
           src={src}
           alt=""
-          loading={i === 0 ? "eager" : "lazy"}
-          class="hero-slide absolute inset-0 object-contain w-auto h-auto max-w-full max-h-full m-auto"
-          style={`opacity:${i === 0 ? 1 : 0}`}
+          loading="eager"
+          class="hero-slide absolute inset-0 object-contain w-auto h-auto max-w-full max-h-full m-auto opacity-0"
         />
       ))}
     </div>
   </section>
 
   <script define:vars={{ count: images.length }} is:inline>
+    const slides = document.querySelectorAll("#hero-stage .hero-slide");
+
+    function randomIndex(exclude) {
+      if (count < 2) return 0;
+      let idx;
+      do {
+        idx = Math.floor(Math.random() * count);
+      } while (idx === exclude);
+      return idx;
+    }
+
+    // Pick a different random photo to open on every page load, not always the first one.
+    let current = randomIndex(-1);
+    slides[current].style.opacity = "1";
+    slides.forEach((s) => {
+      s.style.transition = "opacity 1.4s ease";
+    });
+
     if (count > 1) {
-      let current = 0;
-      const slides = document.querySelectorAll("#hero-stage .hero-slide");
-      slides.forEach((s) => {
-        s.style.transition = "opacity 1.4s ease";
-      });
       setInterval(() => {
-        const next = (current + 1) % count;
+        const next = randomIndex(current);
         slides[current].style.opacity = "0";
         slides[next].style.opacity = "1";
         current = next;
