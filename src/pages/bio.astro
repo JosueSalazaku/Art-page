@@ -7,7 +7,7 @@ const main = bio.find((b) => b.slug === 'bio') ?? bio[0];
 const rest = bio.filter((b) => b.id !== main?.id);
 ---
 
-<Layout title="Bio — Josué Salazaku" class="py-10">
+<Layout title="Bio — Josué Salazaku">
   <article class="max-w-2xl py-6 space-y-20 sm:py-10">
     {main && (
       <section>
