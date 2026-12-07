@@ -22,14 +22,16 @@ const { slug, image, title, year, medium, series, eager = false } = Astro.props;
     />
   </div>
 
-  <div class="flex items-baseline justify-between gap-3 pt-3">
-    <h3 class="font-serif text-base italic transition-colors accent-text group-hover:opacity-80">
-      {title}
-      {series && <span class="text-muted-foreground"> &middot; series</span>}
-    </h3>
-    {(year || medium) && (
-      <p class="text-sm shrink-0 text-muted-foreground">
-        {[year, medium].filter(Boolean).join(" · ")}
+  <div class="pt-3">
+    <div class="flex items-baseline justify-between gap-3 pb-2 border-b border-border/60">
+      <h3 class="font-serif text-base italic transition-colors accent-text group-hover:opacity-80">
+        {title}
+      </h3>
+      {year && <span class="font-mono text-xs shrink-0 text-muted-foreground">{year}</span>}
+    </div>
+    {(series || medium) && (
+      <p class="pt-2 text-xs tracking-wide uppercase label-mono text-muted-foreground">
+        {[series ? "Series" : null, medium].filter(Boolean).join(" · ")}
       </p>
     )}
   </div>

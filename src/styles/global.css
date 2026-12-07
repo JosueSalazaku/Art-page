@@ -131,17 +131,10 @@
     text-wrap: balance;
   }
 
-  /* catalogue-style bracketed label, e.g. [ DETAILS ] — brackets are
-     generated so markup only ever carries the plain word */
-  .label-bracket {
+  /* plain monospace eyebrow/section label — no decoration added */
+  .label-mono {
     font-family: "Space Mono", ui-monospace, monospace;
     letter-spacing: 0.1em;
-  }
-  .label-bracket::before {
-    content: "[ ";
-  }
-  .label-bracket::after {
-    content: " ]";
   }
 
   /* thin underline that grows on hover, tinted with whichever painting is live */
@@ -235,6 +228,20 @@
 }
 .dark #color-field {
   opacity: 1;
+}
+
+/* infinite scrolling announcement strip, like onseis.com's top ticker */
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 28s linear infinite;
+}
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
 }
 
 /* smooth cross-fade between Astro view-transition pages */

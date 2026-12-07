@@ -175,6 +175,25 @@ const {
   >
     <div id="color-field" aria-hidden="true" class="fixed inset-0 -z-10 pointer-events-none" transition:persist></div>
 
+    <div
+      aria-hidden="true"
+      class="overflow-hidden -mx-4 border-b accent-border sm:-mx-8 md:-mx-12 lg:-mx-16"
+      transition:persist
+    >
+      <div class="marquee-track py-2">
+        {Array.from({ length: 2 }).map(() => (
+          <div class="flex items-center shrink-0">
+            {["Original paintings", "Open for commissions", "Based in Belgium"].map((item) => (
+              <span class="flex items-center shrink-0 gap-6 px-6 text-xs uppercase label-mono text-muted-foreground">
+                {item}
+                <span class="accent-fill inline-block size-1 rounded-full" />
+              </span>
+            ))}
+          </div>
+        ))}
+      </div>
+    </div>
+
     <Navigation client:load transition:persist />
     <main class="pb-28">
       <slot />
