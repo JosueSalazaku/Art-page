@@ -244,6 +244,17 @@
   to { transform: translateX(-50%); }
 }
 
+/* same slide, slower — for the homepage artwork strip, where each
+   piece needs to actually be seen rather than just read in passing */
+.marquee-track-slow {
+  display: flex;
+  width: max-content;
+  animation: marquee 50s linear infinite;
+}
+.marquee-track-slow:hover {
+  animation-play-state: paused;
+}
+
 /* smooth cross-fade between Astro view-transition pages */
 @keyframes astro-fade-in {
   from { opacity: 0; }

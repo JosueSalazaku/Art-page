@@ -19,49 +19,25 @@ const images = sorted.map((a) =>
     >
     </div>
 
-    <div
-      id="hero-stage"
-      class="relative w-full max-w-4xl h-[52vh] sm:h-[62vh] sm:-translate-x-4"
-    >
-      {images.map((src) => (
-        <img
-          src={src}
-          alt=""
-          loading="eager"
-          class="hero-slide accent-pop absolute inset-0 object-contain w-auto h-auto max-w-full max-h-full m-auto opacity-0"
-        />
-      ))}
+    <div id="hero-strip" class="relative w-full overflow-hidden">
+      <div class="flex items-center marquee-track-slow gap-10 py-6">
+        {Array.from({ length: 2 }).map(() => (
+          images.map((src) => (
+            <img
+              src={src}
+              alt=""
+              loading="eager"
+              class="hero-img accent-pop object-contain w-auto shrink-0 h-[38vh] sm:h-[48vh]"
+            />
+          ))
+        ))}
+      </div>
     </div>
   </section>
 
-  <script define:vars={{ count: images.length }} is:inline>
-    const slides = document.querySelectorAll("#hero-stage .hero-slide");
-
-    function randomIndex(exclude) {
-      if (count < 2) return 0;
-      let idx;
-      do {
-        idx = Math.floor(Math.random() * count);
-      } while (idx === exclude);
-      return idx;
-    }
-
-    // Pick a different random photo to open on every page load, not always the first one.
-    let current = randomIndex(-1);
-    slides[current].style.opacity = "1";
-    window.artAccent.sample(slides[current]);
-    slides.forEach((s) => {
-      s.style.transition = "opacity 1.4s ease";
-    });
-
-    if (count > 1) {
-      setInterval(() => {
-        const next = randomIndex(current);
-        slides[current].style.opacity = "0";
-        slides[next].style.opacity = "1";
-        window.artAccent.sample(slides[next]);
-        current = next;
-      }, 4000);
-    }
+  <script is:inline>
+    const heroImages = document.querySelectorAll("#hero-strip .hero-img");
+    heroImages.forEach((img) => window.artAccent.sampleScoped(img, img));
+    if (heroImages[0]) window.artAccent.sample(heroImages[0]);
   </script>
 </Layout>
