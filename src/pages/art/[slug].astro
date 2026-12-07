@@ -46,56 +46,105 @@ const images = Array.isArray(artwork.data.artImage)
 const description = artwork.data.artText?.trim();
 const hasDescription = !!description && description.toUpperCase() !== "N.T.Y";
 
-const meta = [artwork.data.year, artwork.data.medium, artwork.data.dimensions]
-  .filter(Boolean)
-  .join("  ·  ");
+const details = [
+  { label: "Year", value: artwork.data.year },
+  { label: "Medium", value: artwork.data.medium },
+  { label: "Dimensions", value: artwork.data.dimensions },
+  { label: "Series", value: artwork.data.series ? `${images.length} works` : null },
+].filter((d) => d.value);
+
+const allArtworks = [...(await getCollection("art"))].sort(
+  (a, b) => b.data.year - a.data.year
+);
+
+const [contact] = await getCollection("contact");
+const contactEmail = contact?.data?.email;
 ---
 
 <Layout title={`${artwork.data.artTitle} — Josué Salazaku`}>
-  <article class="relative max-w-3xl py-10 mx-auto overflow-hidden sm:py-14">
+  <article class="relative max-w-5xl py-10 mx-auto overflow-hidden sm:py-14">
     <div
       aria-hidden="true"
       class="accent-glow absolute -z-10 left-1/2 top-24 h-[60vmin] w-[60vmin] -translate-x-1/2 rounded-full"
     >
     </div>
 
+    <div class="flex gap-8 pb-6 overflow-x-auto border-b accent-border whitespace-nowrap">
+      {allArtworks.map((a) => (
+        <a
+          href={`/art/${a.slug}`}
+          class={`shrink-0 font-serif text-lg italic transition-colors ${
+            a.slug === artwork.slug ? "accent-text" : "text-muted-foreground/40 hover:text-muted-foreground"
+          }`}
+        >
+          {a.data.artTitle}
+        </a>
+      ))}
+    </div>
+
     <a
       href="/art"
-      class="link-underline inline-block text-xs tracking-widest uppercase text-muted-foreground hover:text-foreground"
+      class="link-underline inline-block mt-6 text-xs tracking-widest uppercase text-muted-foreground hover:text-foreground"
     >
       ← All Works
     </a>
 
-    <div id="artwork-images" class="mt-8 space-y-6">
-      {images.map((image, index) => (
-        <div class="accent-pop bg-card p-2 sm:p-3">
-          <img
-            src={image}
-            alt={`${artwork.data.artTitle}${images.length > 1 ? ` — plate ${index + 1}` : ''}`}
-            loading={index === 0 ? 'eager' : 'lazy'}
-            class="artwork-img w-full h-auto"
-          />
-        </div>
-      ))}
-    </div>
+    <div class="grid gap-10 mt-8 md:grid-cols-5 md:gap-14">
+      <div id="artwork-images" class="space-y-6 md:col-span-3">
+        {images.map((image, index) => (
+          <div class="accent-pop bg-card p-2 sm:p-3">
+            <img
+              src={image}
+              alt={`${artwork.data.artTitle}${images.length > 1 ? ` — plate ${index + 1}` : ''}`}
+              loading={index === 0 ? 'eager' : 'lazy'}
+              class="artwork-img w-full h-auto"
+            />
+          </div>
+        ))}
+      </div>
 
-    <div class="mt-10 space-y-4">
-      <h1 class="inline-block font-serif text-3xl font-medium border-b-2 accent-border sm:text-4xl md:text-5xl">
-        {artwork.data.artTitle}
-        {artwork.data.series && (
-          <span class="block mt-2 text-sm font-normal text-muted-foreground">Series &middot; {images.length} works</span>
+      <div class="md:col-span-2">
+        <p class="label-bracket text-xs accent-text">Artwork</p>
+        <h1 class="mt-3 font-serif text-3xl font-medium sm:text-4xl">
+          {artwork.data.artTitle}
+        </h1>
+        <p class="mt-2 text-sm text-muted-foreground">by Josué Salazaku</p>
+
+        {details.length > 0 && (
+          <div class="pt-6 mt-8 border-t accent-border">
+            <p class="label-bracket text-xs accent-text">Details</p>
+            <dl class="mt-3">
+              {details.map((d) => (
+                <div class="flex justify-between py-2 text-sm border-t border-border/60">
+                  <dt class="text-muted-foreground">{d.label}</dt>
+                  <dd>{d.value}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
         )}
-      </h1>
 
-      {meta && (
-        <p class="text-xs tracking-widest uppercase text-muted-foreground">{meta}</p>
-      )}
+        {hasDescription && (
+          <div class="pt-6 mt-8 border-t accent-border">
+            <p class="label-bracket text-xs accent-text">Description</p>
+            <p class="mt-3 text-base leading-relaxed whitespace-pre-line text-foreground/90">
+              {description}
+            </p>
+          </div>
+        )}
 
-      {hasDescription && (
-        <p class="max-w-2xl text-base leading-relaxed whitespace-pre-line sm:text-lg text-foreground/90">
-          {description}
-        </p>
-      )}
+        {contactEmail && (
+          <div class="pt-6 mt-8 border-t accent-border">
+            <a
+              href={`mailto:${contactEmail}?subject=${encodeURIComponent("Inquiry: " + artwork.data.artTitle)}`}
+              class="flex items-center justify-between text-sm transition-opacity group hover:opacity-70"
+            >
+              <span>Inquire about this piece</span>
+              <span class="accent-text transition-transform group-hover:translate-x-1">→</span>
+            </a>
+          </div>
+        )}
+      </div>
     </div>
 
     <nav class="flex items-stretch justify-between gap-4 pt-10 mt-16 border-t border-border/60">

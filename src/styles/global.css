@@ -131,6 +131,19 @@
     text-wrap: balance;
   }
 
+  /* catalogue-style bracketed label, e.g. [ DETAILS ] — brackets are
+     generated so markup only ever carries the plain word */
+  .label-bracket {
+    font-family: "Space Mono", ui-monospace, monospace;
+    letter-spacing: 0.1em;
+  }
+  .label-bracket::before {
+    content: "[ ";
+  }
+  .label-bracket::after {
+    content: " ]";
+  }
+
   /* thin underline that grows on hover, tinted with whichever painting is live */
   .link-underline {
     position: relative;

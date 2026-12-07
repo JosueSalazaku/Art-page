@@ -7,6 +7,7 @@ export default {
       fontFamily: {
         sans: ["'Inter'", "ui-sans-serif", "system-ui", "sans-serif"],
         serif: ["'Fraunces'", "'Times New Roman'", "serif"],
+        mono: ["'Space Mono'", "ui-monospace", "monospace"],
       },
       letterSpacing: {
         widest2: "0.2em",
