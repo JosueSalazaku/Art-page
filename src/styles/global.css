@@ -64,10 +64,6 @@
   --border: oklch(0.145 0 0 / 10%);
   --input: oklch(0.145 0 0 / 14%);
   --ring: oklch(0.145 0 0 / 25%);
-
-  /* a fixed warm "mat board" tone — paintings get mounted on this,
-     constant across light/dark, like paper under gallery light */
-  --paper: oklch(0.94 0.015 80);
 }
 
 /* dynamic accent, sampled live from whichever painting is on screen —
@@ -194,12 +190,6 @@
   .accent-pop-hover:hover {
     transform: translate(-4px, -4px);
     box-shadow: 14px 14px 0 0 var(--art-accent);
-  }
-
-  /* gallery mat: a slim paper-toned mount around the artwork itself,
-     straight and square — the museum-label version of a pinned photo */
-  .art-mat {
-    background-color: var(--paper);
   }
 
   .accent-text {
