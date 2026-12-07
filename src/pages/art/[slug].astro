@@ -68,7 +68,7 @@ const meta = [artwork.data.year, artwork.data.medium, artwork.data.dimensions]
 
     <div id="artwork-images" class="mt-8 space-y-6">
       {images.map((image, index) => (
-        <div class="accent-ring p-2 bg-card sm:p-3 even:rotate-1 odd:-rotate-1">
+        <div class="accent-pop p-2 bg-card sm:p-3">
           <img
             src={image}
             alt={`${artwork.data.artTitle}${images.length > 1 ? ` — plate ${index + 1}` : ''}`}

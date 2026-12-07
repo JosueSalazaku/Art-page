@@ -172,6 +172,16 @@
     transition: box-shadow 0.7s ease;
   }
 
+  /* flat colour-block "shadow" offset behind a frame — no tilt, just depth */
+  .accent-pop {
+    box-shadow: 10px 10px 0 0 var(--art-accent);
+    transition: box-shadow 0.35s ease, transform 0.35s ease;
+  }
+  .accent-pop-hover:hover {
+    transform: translate(-4px, -4px);
+    box-shadow: 14px 14px 0 0 var(--art-accent);
+  }
+
   .accent-text {
     color: var(--art-accent);
     transition: color 0.7s ease;

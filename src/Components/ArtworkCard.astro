@@ -13,7 +13,7 @@ const { slug, image, title, year, medium, series, eager = false } = Astro.props;
 ---
 
 <a href={`/art/${slug}`} class="art-card block mb-8 break-inside-avoid group">
-  <div class="accent-ring overflow-hidden bg-secondary transition-transform duration-500 ease-out group-hover:-rotate-1 group-hover:scale-[1.015]">
+  <div class="accent-pop accent-pop-hover overflow-hidden bg-secondary">
     <img
       src={image}
       alt={title}

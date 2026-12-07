@@ -21,14 +21,14 @@ const images = sorted.map((a) =>
 
     <div
       id="hero-stage"
-      class="relative w-full max-w-4xl h-[52vh] -rotate-1 sm:h-[62vh] sm:-translate-x-4"
+      class="relative w-full max-w-4xl h-[52vh] sm:h-[62vh] sm:-translate-x-4"
     >
       {images.map((src) => (
         <img
           src={src}
           alt=""
           loading="eager"
-          class="hero-slide accent-ring absolute inset-0 object-contain w-auto h-auto max-w-full max-h-full m-auto opacity-0"
+          class="hero-slide accent-pop absolute inset-0 object-contain w-auto h-auto max-w-full max-h-full m-auto opacity-0"
         />
       ))}
     </div>
