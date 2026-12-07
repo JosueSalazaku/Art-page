@@ -34,7 +34,7 @@ const {
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500;1,9..144,600&display=swap"
       rel="stylesheet"
     />
 
@@ -99,27 +99,42 @@ const {
               buckets[bucket].l += l * weight;
             }
 
-            const best = buckets.reduce((a, b) => (b.weight > a.weight ? b : a));
-            if (best.weight < 0.4) return null;
-            const idx = buckets.indexOf(best);
-            const hue = idx * 30 + 15;
-            const s = Math.min(0.8, Math.max(0.4, best.s / best.weight));
-            const l = Math.min(0.62, Math.max(0.34, best.l / best.weight));
-            return `hsl(${hue.toFixed(0)} ${(s * 100).toFixed(0)}% ${(l * 100).toFixed(0)}%)`;
+            const ranked = buckets
+              .map((b, idx) => ({ ...b, idx }))
+              .filter((b) => b.weight > 0.15)
+              .sort((a, b) => b.weight - a.weight);
+            if (ranked.length === 0 || ranked[0].weight < 0.4) return null;
+
+            const toHsl = (b) => {
+              const hue = b.idx * 30 + 15;
+              const s = Math.min(0.8, Math.max(0.4, b.s / b.weight));
+              const l = Math.min(0.62, Math.max(0.34, b.l / b.weight));
+              return `hsl(${hue.toFixed(0)} ${(s * 100).toFixed(0)}% ${(l * 100).toFixed(0)}%)`;
+            };
+
+            // second colour: the next hue bucket far enough away to read as a
+            // genuinely different colour, not just a shade of the first
+            const second = ranked.find((b) => {
+              const d = Math.abs(b.idx - ranked[0].idx);
+              return b !== ranked[0] && Math.min(d, 12 - d) >= 2;
+            });
+
+            return { primary: toHsl(ranked[0]), secondary: second ? toHsl(second) : null };
           } catch (e) {
             return null;
           }
         }
 
-        function apply(hsl) {
-          if (!hsl) return;
-          document.documentElement.style.setProperty("--art-accent", hsl);
-          document.documentElement.style.setProperty(
-            "--art-accent-soft",
-            hsl.replace("hsl(", "hsl(").replace(")", " / 18%)")
-          );
+        function apply(colors) {
+          if (!colors) return;
+          const root = document.documentElement.style;
+          root.setProperty("--art-accent", colors.primary);
+          root.setProperty("--art-accent-soft", colors.primary.replace(")", " / 18%)"));
+          const secondary = colors.secondary ?? colors.primary;
+          root.setProperty("--art-accent-2", secondary);
+          root.setProperty("--art-accent-2-soft", secondary.replace(")", " / 16%)"));
           try {
-            localStorage.setItem("artAccent", hsl);
+            localStorage.setItem("artAccent", JSON.stringify(colors));
           } catch (e) {}
         }
 
@@ -131,15 +146,18 @@ const {
 
         try {
           const stored = localStorage.getItem("artAccent");
-          if (stored) apply(stored);
+          if (stored) apply(JSON.parse(stored));
         } catch (e) {}
 
         function sampleScoped(img, el) {
           const run = () => {
-            const hsl = fromImage(img);
-            if (!hsl || !el) return;
-            el.style.setProperty("--art-accent", hsl);
-            el.style.setProperty("--art-accent-soft", hsl.replace(")", " / 18%)"));
+            const colors = fromImage(img);
+            if (!colors || !el) return;
+            el.style.setProperty("--art-accent", colors.primary);
+            el.style.setProperty("--art-accent-soft", colors.primary.replace(")", " / 18%)"));
+            const secondary = colors.secondary ?? colors.primary;
+            el.style.setProperty("--art-accent-2", secondary);
+            el.style.setProperty("--art-accent-2-soft", secondary.replace(")", " / 16%)"));
           };
           if (img.complete && img.naturalWidth > 0) run();
           else img.addEventListener("load", run, { once: true });
@@ -155,6 +173,8 @@ const {
       className
     )}
   >
+    <div id="color-field" aria-hidden="true" class="fixed inset-0 -z-10 pointer-events-none" transition:persist></div>
+
     <Navigation client:load transition:persist />
     <main class="pb-28">
       <slot />

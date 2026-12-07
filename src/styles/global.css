@@ -78,6 +78,16 @@
   inherits: true;
   initial-value: oklch(0.64 0.19 33 / 16%);
 }
+@property --art-accent-2 {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: oklch(0.6 0.16 250);
+}
+@property --art-accent-2-soft {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: oklch(0.6 0.16 250 / 16%);
+}
 
 .dark {
   /* true near-black, no warm tint */
@@ -196,6 +206,22 @@
     background-color: var(--art-accent);
     transition: background-color 0.7s ease;
   }
+}
+
+/* full-viewport colour field behind every page, mixed from the two
+   dominant hues of whichever painting was last seen — the gallery's
+   "mood lighting", not just a decorative accent */
+#color-field {
+  background:
+    radial-gradient(55% 45% at 12% 15%, var(--art-accent-soft), transparent 70%),
+    radial-gradient(50% 45% at 90% 20%, var(--art-accent-2-soft), transparent 70%),
+    radial-gradient(60% 50% at 50% 100%, var(--art-accent-soft), transparent 70%);
+  filter: blur(60px) saturate(1.6);
+  opacity: 0.9;
+  transition: background 1s ease;
+}
+.dark #color-field {
+  opacity: 1;
 }
 
 /* smooth cross-fade between Astro view-transition pages */

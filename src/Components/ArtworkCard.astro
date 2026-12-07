@@ -23,7 +23,7 @@ const { slug, image, title, year, medium, series, eager = false } = Astro.props;
   </div>
 
   <div class="flex items-baseline justify-between gap-3 pt-3">
-    <h3 class="text-sm transition-colors accent-text group-hover:opacity-80">
+    <h3 class="font-serif text-base italic transition-colors accent-text group-hover:opacity-80">
       {title}
       {series && <span class="text-muted-foreground"> &middot; series</span>}
     </h3>

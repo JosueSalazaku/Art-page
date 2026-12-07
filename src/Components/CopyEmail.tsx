@@ -21,7 +21,7 @@ export function CopyEmail({ email }: { email: string }) {
         type="button"
         onClick={handleCopy}
         aria-label={`Copy ${email} to clipboard`}
-        className="group inline-flex items-center gap-3 text-xl font-medium tracking-tight transition-opacity hover:opacity-70 sm:text-3xl md:text-5xl"
+        className="group inline-flex items-center gap-3 font-serif text-xl font-medium tracking-tight transition-opacity hover:opacity-70 sm:text-3xl md:text-5xl"
       >
         <span className="accent-text">{email}</span>
         <span className="shrink-0 accent-text">
