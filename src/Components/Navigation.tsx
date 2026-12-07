@@ -20,7 +20,7 @@ export default function Navigation() {
   const isActive = (href: string) => path === href || path.startsWith(href + "/");
 
   return (
-    <header className="py-10 sm:py-14">
+    <header className="py-10 border-b accent-border sm:py-14">
       <div className="flex flex-wrap items-center justify-between gap-x-10 gap-y-5">
         <a href="/" className="inline-flex items-center gap-2 font-serif text-xl italic sm:text-2xl">
           <span aria-hidden="true" className="accent-fill inline-block size-2 rounded-full" />

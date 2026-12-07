@@ -24,12 +24,14 @@ const images = sorted.map((a) =>
       class="relative w-full max-w-4xl h-[52vh] sm:h-[62vh] sm:-translate-x-4"
     >
       {images.map((src) => (
-        <img
-          src={src}
-          alt=""
-          loading="eager"
-          class="hero-slide accent-pop absolute inset-0 object-contain w-auto h-auto max-w-full max-h-full m-auto opacity-0"
-        />
+        <div class="hero-slide accent-pop art-mat absolute inset-0 p-3 opacity-0 sm:p-4">
+          <img
+            src={src}
+            alt=""
+            loading="eager"
+            class="hero-img object-contain w-full h-full"
+          />
+        </div>
       ))}
     </div>
   </section>
@@ -49,7 +51,7 @@ const images = sorted.map((a) =>
     // Pick a different random photo to open on every page load, not always the first one.
     let current = randomIndex(-1);
     slides[current].style.opacity = "1";
-    window.artAccent.sample(slides[current]);
+    window.artAccent.sample(slides[current].querySelector(".hero-img"));
     slides.forEach((s) => {
       s.style.transition = "opacity 1.4s ease";
     });
@@ -59,7 +61,7 @@ const images = sorted.map((a) =>
         const next = randomIndex(current);
         slides[current].style.opacity = "0";
         slides[next].style.opacity = "1";
-        window.artAccent.sample(slides[next]);
+        window.artAccent.sample(slides[next].querySelector(".hero-img"));
         current = next;
       }, 4000);
     }
