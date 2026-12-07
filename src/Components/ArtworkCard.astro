@@ -12,18 +12,18 @@ interface Props {
 const { slug, image, title, year, medium, series, eager = false } = Astro.props;
 ---
 
-<a href={`/art/${slug}`} class="block group">
-  <div class="overflow-hidden bg-secondary aspect-[4/5]">
+<a href={`/art/${slug}`} class="art-card block mb-8 break-inside-avoid group">
+  <div class="accent-ring overflow-hidden bg-secondary transition-transform duration-500 ease-out group-hover:-rotate-1 group-hover:scale-[1.015]">
     <img
       src={image}
       alt={title}
       loading={eager ? "eager" : "lazy"}
-      class="object-cover w-full h-full transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+      class="art-card-img object-cover w-full h-auto"
     />
   </div>
 
   <div class="flex items-baseline justify-between gap-3 pt-3">
-    <h3 class="text-sm transition-colors group-hover:text-muted-foreground">
+    <h3 class="text-sm transition-colors accent-text group-hover:opacity-80">
       {title}
       {series && <span class="text-muted-foreground"> &middot; series</span>}
     </h3>

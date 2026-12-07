@@ -11,7 +11,6 @@ const rest = bio.filter((b) => b.id !== main?.id);
   <article class="max-w-2xl py-6 space-y-20 sm:py-10">
     {main && (
       <section>
-        <p class="text-xs tracking-widest2 uppercase text-muted-foreground">About the Artist</p>
         <h1 class="mt-3 text-3xl font-medium sm:text-4xl">{main.data.title}</h1>
         <p class="mt-6 text-base leading-relaxed whitespace-pre-line sm:text-lg text-foreground/90">
           {main.data.text}
@@ -20,7 +19,7 @@ const rest = bio.filter((b) => b.id !== main?.id);
     )}
 
     {rest.map((entry) => (
-      <section class="pl-6 border-l-2 border-accent/60">
+      <section class="pl-6 border-l-2 accent-border">
         <h2 class="text-xl font-medium sm:text-2xl">{entry.data.title}</h2>
         <p class="mt-5 text-base leading-relaxed whitespace-pre-line sm:text-lg text-foreground/80">
           {entry.data.text}

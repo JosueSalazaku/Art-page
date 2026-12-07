@@ -22,7 +22,8 @@ export default function Navigation() {
   return (
     <header className="py-10 sm:py-14">
       <div className="flex flex-wrap items-center justify-between gap-x-10 gap-y-5">
-        <a href="/" className="text-base font-medium sm:text-lg">
+        <a href="/" className="inline-flex items-center gap-2 text-base font-medium sm:text-lg">
+          <span aria-hidden="true" className="accent-fill inline-block size-2 rounded-full" />
           Josué Salazaku
         </a>
 

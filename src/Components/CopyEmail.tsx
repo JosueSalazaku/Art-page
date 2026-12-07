@@ -23,8 +23,8 @@ export function CopyEmail({ email }: { email: string }) {
         aria-label={`Copy ${email} to clipboard`}
         className="group inline-flex items-center gap-3 text-xl font-medium tracking-tight transition-opacity hover:opacity-70 sm:text-3xl md:text-5xl"
       >
-        <span>{email}</span>
-        <span className="shrink-0 text-muted-foreground">
+        <span className="accent-text">{email}</span>
+        <span className="shrink-0 accent-text">
           {copied ? (
             <Check size={22} />
           ) : (

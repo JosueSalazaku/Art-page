@@ -12,17 +12,23 @@ const images = sorted.map((a) =>
 ---
 
 <Layout>
-  <section class="flex flex-col items-center justify-center min-h-[72vh] gap-10 py-10 text-center sm:min-h-[75vh]">
+  <section class="relative flex flex-col items-center justify-center min-h-[72vh] gap-10 py-10 overflow-hidden text-center sm:min-h-[75vh]">
+    <div
+      aria-hidden="true"
+      class="accent-glow absolute left-1/2 top-1/2 h-[70vmin] w-[70vmin] -translate-x-1/2 -translate-y-1/2 rounded-full"
+    >
+    </div>
+
     <div
       id="hero-stage"
-      class="relative w-full max-w-4xl h-[50vh] sm:h-[60vh]"
+      class="relative w-full max-w-4xl h-[52vh] -rotate-1 sm:h-[62vh] sm:-translate-x-4"
     >
       {images.map((src) => (
         <img
           src={src}
           alt=""
           loading="eager"
-          class="hero-slide absolute inset-0 object-contain w-auto h-auto max-w-full max-h-full m-auto opacity-0"
+          class="hero-slide accent-ring absolute inset-0 object-contain w-auto h-auto max-w-full max-h-full m-auto opacity-0"
         />
       ))}
     </div>
@@ -43,6 +49,7 @@ const images = sorted.map((a) =>
     // Pick a different random photo to open on every page load, not always the first one.
     let current = randomIndex(-1);
     slides[current].style.opacity = "1";
+    window.artAccent.sample(slides[current]);
     slides.forEach((s) => {
       s.style.transition = "opacity 1.4s ease";
     });
@@ -52,6 +59,7 @@ const images = sorted.map((a) =>
         const next = randomIndex(current);
         slides[current].style.opacity = "0";
         slides[next].style.opacity = "1";
+        window.artAccent.sample(slides[next]);
         current = next;
       }, 4000);
     }

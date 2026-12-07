@@ -66,6 +66,19 @@
   --ring: oklch(0.145 0 0 / 25%);
 }
 
+/* dynamic accent, sampled live from whichever painting is on screen —
+   this is the one place colour enters the site, everything else stays neutral */
+@property --art-accent {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: oklch(0.64 0.19 33);
+}
+@property --art-accent-soft {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: oklch(0.64 0.19 33 / 16%);
+}
+
 .dark {
   /* true near-black, no warm tint */
   --background: oklch(0.12 0 0);
@@ -108,7 +121,7 @@
     text-wrap: balance;
   }
 
-  /* thin underline that grows on hover, used across nav + links (monochrome) */
+  /* thin underline that grows on hover, tinted with whichever painting is live */
   .link-underline {
     position: relative;
   }
@@ -118,11 +131,11 @@
     left: 0;
     bottom: -0.2em;
     width: 100%;
-    height: 1px;
-    background-color: var(--accent);
+    height: 2px;
+    background-color: var(--art-accent);
     transform: scaleX(0);
     transform-origin: left;
-    transition: transform 0.3s ease;
+    transition: transform 0.3s ease, background-color 0.7s ease;
   }
   .link-underline:hover::after,
   .link-underline[data-active="true"]::after {
@@ -141,6 +154,37 @@
       opacity: 1;
       transform: translateY(0);
     }
+  }
+
+  /* soft blurred colour blob, sampled from the painting on screen */
+  .accent-glow {
+    background: radial-gradient(
+      closest-side,
+      var(--art-accent-soft),
+      transparent
+    );
+    transition: background-color 0.9s ease;
+    filter: blur(8px);
+  }
+
+  .accent-ring {
+    box-shadow: 0 0 0 1.5px var(--art-accent);
+    transition: box-shadow 0.7s ease;
+  }
+
+  .accent-text {
+    color: var(--art-accent);
+    transition: color 0.7s ease;
+  }
+
+  .accent-border {
+    border-color: var(--art-accent);
+    transition: border-color 0.7s ease;
+  }
+
+  .accent-fill {
+    background-color: var(--art-accent);
+    transition: background-color 0.7s ease;
   }
 }
 
