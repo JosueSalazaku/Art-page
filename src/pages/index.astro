@@ -19,15 +19,15 @@ const images = sorted.map((a) =>
     >
     </div>
 
-    <div id="hero-strip" class="relative w-full overflow-hidden -mx-4 sm:-mx-8 md:-mx-12 lg:-mx-16">
-      <div class="flex items-center marquee-track-slow gap-10 py-6">
+    <div id="hero-strip" class="relative self-stretch overflow-hidden -mx-4 sm:-mx-8 md:-mx-12 lg:-mx-16">
+      <div class="flex items-center marquee-track-slow gap-6 py-6">
         {Array.from({ length: 2 }).map(() => (
           images.map((src) => (
             <img
               src={src}
               alt=""
               loading="eager"
-              class="hero-img accent-pop object-contain w-auto shrink-0 h-[38vh] sm:h-[48vh]"
+              class="hero-img accent-pop object-contain w-auto shrink-0 h-[20vh] sm:h-[26vh]"
             />
           ))
         ))}
